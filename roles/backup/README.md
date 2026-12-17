@@ -60,14 +60,7 @@ backup_storage_class: 'standard'
 backup_storage_requirements: '20Gi'
 ```
 
-By default, the backup pvc will be created in the same namespace the edabackup object is created in. If you want your backup to be stored
-in a specific namespace, you can do so by specifying `backup_pvc_namespace`.  Keep in mind that you will
-need to provide the same namespace when restoring.
-
-```
-backup_pvc_namespace: 'custom-namespace'
-```
-The backup pvc will be created in the same namespace the edabackup object is created in.
+The backup pvc is always created in the same namespace the edabackup object is created in. The `backup_pvc_namespace` option is deprecated and ignored if set. Restores must be created in the namespace that holds the backup pvc.
 
 If a custom postgres configuration secret was used when deploying EDA, it will automatically be used by the backup role.
 To check the name of this secret, look at the databaseConfigurationSecret status on your EDA object.
@@ -81,6 +74,11 @@ It is also possible to tie the lifetime of the backup files to that of the EDABa
 ```
 clean_backup_on_delete: true
 ```
+
+`clean_backup_on_delete` only ever removes backup data from this EDABackup's own namespace. If this
+EDABackup was created with the deprecated `backup_pvc_namespace` set to a different namespace, the
+operator cannot clean that data up automatically; it emits a `BackupCleanupSkipped` warning event on
+the EDABackup object instead, and you must delete the backup PVC in that namespace yourself.
 
 Variable to define resources limits and request for backup CR.
 ```

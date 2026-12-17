@@ -4,7 +4,7 @@
   block:
   - name: Get EDA object definition from pvc
     k8s_exec:
-      namespace: "{{ backup_pvc_namespace }}"
+      namespace: "{{ ansible_operator_meta.namespace }}"
       pod: "{{ ansible_operator_meta.name }}-db-management"
       command: >-
         bash -c "cat '{{ backup_dir }}/eda_object'"
