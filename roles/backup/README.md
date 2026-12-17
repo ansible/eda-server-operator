@@ -78,7 +78,9 @@ clean_backup_on_delete: true
 `clean_backup_on_delete` only ever removes backup data from this EDABackup's own namespace. If this
 EDABackup was created with the deprecated `backup_pvc_namespace` set to a different namespace, the
 operator cannot clean that data up automatically; it emits a `BackupCleanupSkipped` warning event on
-the EDABackup object instead, and you must delete the backup PVC in that namespace yourself.
+the EDABackup object instead. Remove this EDABackup's own `status.backupDirectory` from that PVC
+yourself. The PVC can be shared by more than one EDABackup, so only delete the PVC itself once
+you've confirmed no other retained backup still uses it.
 
 Variable to define resources limits and request for backup CR.
 ```
