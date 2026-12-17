@@ -195,7 +195,7 @@
       - status.phase=Running
   register: eda_api_pod
   until:
-    - "eda_api_pod['resources'] | length"
+    - "eda_api_pod['resources'] | length > 0"
     - "eda_api_pod['resources'][0]['status']['phase'] == 'Running'"
     - "eda_api_pod['resources'][0]['status']['containerStatuses'][0]['ready'] == true"
     - "eda_api_pod['resources'][0]['status']['containerStatuses'][1]['ready'] == true"

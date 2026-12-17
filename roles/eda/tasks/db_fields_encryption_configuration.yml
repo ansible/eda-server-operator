@@ -6,7 +6,7 @@
     name: '{{ db_fields_encryption_secret }}'
   register: _custom_db_fields_encryption
   no_log: "{{ no_log }}"
-  when: db_fields_encryption_secret | length
+  when: db_fields_encryption_secret | length > 0
 
 - name: Check for default DB fields encryption configuration
   kubernetes.core.k8s_info:
