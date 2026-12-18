@@ -10,7 +10,7 @@
 - name: Fail if postgres configuration secret status does not exist
   fail:
     msg: "The databaseConfigurationSecret status is not set on the EDA object yet or the secret has been deleted."
-  when: not pg_config | default([]) | length
+  when: not pg_config | default([]) | length > 0
 
 - name: Store Database Configuration
   set_fact:

@@ -53,7 +53,7 @@
         namespace: "{{ ansible_operator_meta.namespace }}"
         status:
           version: "{{ instance_version.stdout | trim }}"
-  when: eda_api_pod_name | length
+  when: eda_api_pod_name | length > 0
 
 - block:
     - name: Retrieve route URL

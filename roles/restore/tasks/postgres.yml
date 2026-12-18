@@ -13,7 +13,7 @@
           - "{{ postgres_label_selector }}"
       register: postgres_pod
       until:
-        - "postgres_pod['resources'] | length"
+        - "postgres_pod['resources'] | length > 0"
         - "postgres_pod['resources'][0]['status']['phase'] == 'Running'"
         - "postgres_pod['resources'][0]['status']['containerStatuses'][0]['ready'] == true"
       delay: 5
@@ -39,7 +39,7 @@
     namespace: "{{ ansible_operator_meta.namespace }}"
     replicas: 0
     wait: yes
-  when: this_deployment['resources'] | length
+  when: this_deployment['resources'] | length > 0
 
 - name: Set full resolvable host name for postgres pod
   set_fact:

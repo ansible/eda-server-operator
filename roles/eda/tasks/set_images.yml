@@ -9,7 +9,7 @@
   set_fact:
     _custom_image: "{{ image }}:{{ image_version }}"
   when:
-    - image | default([]) | length
+    - image | default([]) | length > 0
     - image_version is defined or image_version != ''
 
 - name: Set image URL
@@ -28,7 +28,7 @@
   set_fact:
     _custom_image_web: "{{ image_web }}:{{ image_web_version }}"
   when:
-    - image_web | default([]) | length
+    - image_web | default([]) | length > 0
     - image_web_version is defined or image_web_version != ''
 
 - name: Set image URL
