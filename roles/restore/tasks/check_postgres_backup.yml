@@ -14,5 +14,5 @@
     that:
       - postgres_skip_data | bool
     fail_msg: "postgres_skip_data needs to be set to true when the database dump does not exist"
-  when: _eda_db.rc | bool
+  when: _eda_db.rc != 0
 ...
