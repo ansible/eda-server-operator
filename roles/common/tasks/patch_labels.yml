@@ -31,5 +31,5 @@
            | dict2items | selectattr('key', 'in', additional_labels)
            | list
         }}
-    when: this_eda['resources'][0]['metadata']['labels']
+    when: this_eda['resources'][0]['metadata']['labels'] is defined and this_eda['resources'][0]['metadata']['labels'] | length > 0
   when: additional_labels | length > 0

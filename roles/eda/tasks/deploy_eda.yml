@@ -69,6 +69,7 @@
   loop:
     - 'eda-event-stream.ingress'
   when:
+    - (ingress_type | lower) == 'ingress'
     - (service_type | lower) == 'route' or ((service_type | lower) == 'ingress' and ui_disabled)
   # Always runs if service_type: Route
   # If service_type: Ingress, only run if UI is disabled
@@ -132,7 +133,9 @@
     - 'eda-ui.service'
     - 'eda-ui.deployment'
     - 'eda-ui.ingress'
-  when: ui_disabled
+  when:
+    - ui_disabled
+    - item != 'eda-ui.ingress' or (ingress_type | lower) == 'ingress'
 
 - name: Apply API Route or Ingress if UI is disabled
   k8s:
@@ -141,6 +144,7 @@
     wait: no
   loop:
     - 'eda-api.ingress'
+  when: (ingress_type | lower) == 'ingress'
 
 - name: Remove legacy EDA worker deployment
   k8s:
