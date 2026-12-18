@@ -11,8 +11,8 @@
 - name: Set EDA object
   set_fact:
     _eda: "{{ this_eda['resources'][0]['spec'] }}"
-    _db_secret_value: |
-      {"database_secret": "{{ this_eda['resources'][0]['status']['databaseConfigurationSecret'] }}"}
+    _db_secret_value:
+      database_secret: "{{ this_eda['resources'][0]['status']['databaseConfigurationSecret'] }}"
 
 - name: Set names of backed up secrets in the CR spec
   set_fact:
