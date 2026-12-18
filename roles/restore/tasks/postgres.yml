@@ -39,7 +39,7 @@
     namespace: "{{ ansible_operator_meta.namespace }}"
     replicas: 0
     wait: yes
-  when: this_deployment['resources'] | length
+  when: this_deployment['resources'] | length > 0
 
 - name: Set full resolvable host name for postgres pod
   set_fact:
