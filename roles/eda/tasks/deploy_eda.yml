@@ -69,7 +69,7 @@
   loop:
     - 'eda-event-stream.ingress'
   when:
-    - (ingress_type | lower) == 'ingress'
+    - (ingress_type | lower) in ['ingress', 'route']
     - (service_type | lower) == 'route' or ((service_type | lower) == 'ingress' and ui_disabled)
   # Always runs if service_type: Route
   # If service_type: Ingress, only run if UI is disabled
@@ -85,7 +85,9 @@
     - 'eda-ui.service'
     - 'eda-ui.deployment'
     - 'eda-ui.ingress'
-  when: not ui_disabled
+  when:
+    - not ui_disabled
+    - item != 'eda-ui.ingress' or (ingress_type | lower) in ['ingress', 'route']
 
 - name: Read UI deployment placement
   kubernetes.core.k8s_info:
@@ -135,7 +137,7 @@
     - 'eda-ui.ingress'
   when:
     - ui_disabled
-    - item != 'eda-ui.ingress' or (ingress_type | lower) == 'ingress'
+    - item != 'eda-ui.ingress' or (ingress_type | lower) in ['ingress', 'route']
 
 - name: Apply API Route or Ingress if UI is disabled
   k8s:
@@ -144,7 +146,7 @@
     wait: no
   loop:
     - 'eda-api.ingress'
-  when: (ingress_type | lower) == 'ingress'
+  when: (ingress_type | lower) in ['ingress', 'route']
 
 - name: Remove legacy EDA worker deployment
   k8s:
@@ -199,7 +201,7 @@
       - status.phase=Running
   register: eda_api_pod
   until:
-    - "eda_api_pod['resources'] | length > 0 "
+    - "eda_api_pod['resources'] | length > 0"
     - "eda_api_pod['resources'][0]['status']['phase'] == 'Running'"
     - "eda_api_pod['resources'][0]['status']['containerStatuses'][0]['ready'] == true"
     - "eda_api_pod['resources'][0]['status']['containerStatuses'][1]['ready'] == true"
